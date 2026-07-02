@@ -1,0 +1,12 @@
+{
+  "name": "catrens-bot",
+  "version": "1.0.0",
+  "description": "FiveM Aktiflik ve Maddex Botu",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1"
+  }
+}
