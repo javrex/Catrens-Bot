@@ -1,5 +1,5 @@
 const { Client, GatewayIntentBits, REST, Routes, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
-const { token } = require('./config.json');
+const token = process.env.TOKEN;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
@@ -149,4 +149,8 @@ client.on('interactionCreate', async interaction => {
     }
 });
 
+if (!token) {
+    console.error('HATA: TOKEN ortam değişkeni ayarlanmamış! Railway\'de TOKEN değişkenini ekleyin.');
+    process.exit(1);
+}
 client.login(token);
